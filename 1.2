@@ -1,0 +1,111 @@
+public class Main {
+    public static void main(String[] args) {
+        Turtle giga = new Turtle();
+
+
+        String[] colrr = {"Red", "Yellow", "Cyan", "Magenta", "Orange"};
+        int colorindx = 0;
+        giga.penColor("Brown");
+        giga.speed(2);
+        int trunkWidth = 30;
+        int trunkHeight = 50;
+        giga.up();
+        giga.backward(trunkWidth / 2.0);
+        giga.down();
+        for (int h = 0; h < trunkHeight; h++) {
+            giga.forward(trunkWidth);
+            giga.backward(trunkWidth);
+            giga.left(90);
+            giga.forward(1);
+            giga.right(90);
+        }
+        giga.up();
+        giga.forward(trunkWidth / 2.0);
+        giga.down();
+        int[] tierWidths = {180, 140, 100};
+        int[] overlaps = {0, 35, 30};
+
+        for (int t = 0; t < tierWidths.length; t++) {
+            int w = tierWidths[t];
+            double tierHeight = w / 2.0;
+
+            if (overlaps[t] > 0) {
+                giga.up();
+                giga.right(90);
+                giga.forward(overlaps[t]);
+                giga.left(90);
+                giga.down();
+            }
+
+            giga.up();
+            giga.backward(w / 2.0);
+            giga.down();
+
+            giga.penColor("Green");
+            for (int row = 0; row < w; row += 2) {
+                int currentWidth = w - row;
+                giga.forward(currentWidth);
+                giga.backward(currentWidth);
+                giga.up();
+                giga.left(90);
+                giga.forward(1);
+                giga.right(90);
+                giga.forward(1);
+                giga.down();
+            }
+            giga.up();
+            giga.right(90);
+            giga.forward(tierHeight);
+            giga.left(90);
+            giga.backward(w / 2.0);
+            giga.down();
+            giga.penColor(colrr[colorindx % colrr.length]);
+            colorindx++;
+            for (int a = 0; a < 12; a++) {
+                giga.forward(3);
+                giga.right(30);
+            }
+            giga.up();
+            giga.forward(w);
+            giga.down();
+            giga.penColor(colrr[colorindx % colrr.length]);
+            colorindx++;
+            for (int a = 0; a < 12; a++) {
+                giga.forward(3);
+                giga.right(30);
+            }
+            giga.up();
+            giga.backward(w / 2.0);
+            giga.left(90);
+            giga.forward(tierHeight);
+            giga.right(90);
+            giga.down();
+        }
+        giga.penColor("Yellow");
+        int[] starSizes = {36, 26, 16};
+
+        for (int s = 0; s < starSizes.length; s++) {
+            int size = starSizes[s];
+            giga.up();
+            giga.left(90);
+            giga.forward(15 - (s * 2));
+            giga.left(90);
+            giga.forward(size / 2.0);
+            giga.right(180);
+            giga.down();
+            for (int p = 0; p < 5; p++) {
+                giga.forward(size);
+                giga.right(144);
+            }
+            giga.up();
+            giga.forward(size / 2.0);
+            giga.right(90);
+            giga.forward(15 - (s * 2));
+            giga.left(90);
+            giga.down();
+
+        }
+        giga.up();
+        giga.setPosition(0,-100);
+    }
+}
