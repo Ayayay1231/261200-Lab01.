@@ -1,1 +1,46 @@
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("hello");
+        Turtle giga = new Turtle();
+        int edge = 6;
+        int OuterRings = 9;
+        double wide = 30 ;
+        double MaxRad = OuterRings* wide;
+        giga.speed(6);
+        String[] color = {"Red", "Orange", "Yellow", "Green", "Cyan", "Blue", "Magenta", "Purple"};
+        int IndColor =0;
 
+        giga.fillColor("Purple");
+
+        for (int i = 0 ; i < edge ;i++){
+            giga.forward(MaxRad);
+            giga.backward(MaxRad);
+            giga.right(360/edge);
+        }
+        for (int i = 1 ;i <= OuterRings;i++){
+            /*if ((i %edge)%3 == 0){
+                giga.penColor("Blue");
+            } else if ((i %edge)%3 == 1) {
+                giga.penColor("Red");
+            }else {
+                giga.penColor("Green");
+            }*/
+            double currentRad = wide* i;
+            giga.up();
+            giga.forward(currentRad);
+            giga.down();
+            giga.right(120);
+            for (int s = 0; s <edge ; s++){
+                giga.penColor(color[IndColor % color.length]);
+                IndColor++;
+                giga.forward(currentRad);
+                giga.right(360/edge);
+            }
+            giga.left(120);
+            giga.up();
+            giga.backward(currentRad);
+            giga.down();
+        }
+
+    }
+}
